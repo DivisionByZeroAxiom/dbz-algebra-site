@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DBZ Algebra — A Stable Way to “Divide by Zero”</title>
+  <meta name="description" content="A totalized division-by-zero operator on a nilpotent extension (dual/jet numbers) that preserves ring laws and carries a residue-like remnant." />
+  <style>
+    :root{
+      --bg:#0b0c10; --card:#11131a; --ink:#e9ecf1; --muted:#a8b3c2; --accent:#7ee787; --link:#80aaff;
+      --code:#0f1220; --border:#23263a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif}
+    header{padding:56px 20px;text-align:center;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(126,231,135,.08),transparent 60%)}
+    h1{font-size: clamp(28px, 5vw, 44px);margin:0 0 8px}
+    h2{font-size: clamp(22px, 3.5vw, 28px);margin:32px 0 12px}
+    h3{font-size: 20px;margin:24px 0 8px}
+    p{margin:12px 0;color:var(--ink)}
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:900px;margin:0 auto;padding:24px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin:18px 0}
+    .muted{color:var(--muted)}
+    code,kbd,pre{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace}
+    pre{background:var(--code);border:1px solid var(--border);padding:14px;border-radius:12px;overflow:auto}
+    .pill{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(126,231,135,.08)}
+    footer{padding:32px 20px;color:var(--muted);text-align:center;border-top:1px solid var(--border)}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width: 860px){ .grid{grid-template-columns:1fr 1fr} }
+  </style>
+  <!-- MathJax for equations -->
+  <script>
+    window.MathJax = { tex:{inlineMath:[['$','$'],['\\(','\\)']]} };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="pill">DBZ Algebra</div>
+      <h1>A Stable Way to “Divide by Zero” Without Breaking Math</h1>
+      <p class="muted">We define a total operator $x/0 := x\\,\\kappa$ inside a nilpotent extension $F[\\kappa]/(\\kappa^{N+1})$ so algebraic laws stay intact while a residue-like “remnant” is carried along.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>TL;DR</h2>
+      <ul>
+        <li>Numbers are $a_0 + a_1\\kappa + \\cdots + a_N\\kappa^N$ with $\\kappa^{N+1}=0$ (dual/jet numbers). For $N=1$, write $a_b = a + b\\kappa$.</li>
+        <li><b>Define</b> division by zero as $x/0 := x\\kappa$ (a linear operator). This preserves associativity, commutativity, distributivity, and $x\\cdot 0=0$.</li>
+        <li>$\\operatorname{Re}(a_b)=a$ and $\\operatorname{Res}(a_b)=b$; multiply via $(a_b)(c_d)=(ac)_{ad+bc}$.</li>
+        <li>Use it to evaluate rational functions at simple poles: $f(x_0)=A_{\\,R}$ (finite part $A$ plus residue $R$).</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Axioms (Order&nbsp;1)</h2>
+      <p><b>(A0)</b> Work over a field $F$. Adjoin a central nilpotent $\\kappa$ with $\\kappa^2=0$. Elements are $a+b\\kappa$.</p>
+      <p><b>(A1)</b> Total division-by-zero operator: $\\delta(x):=x\\kappa$ and <b>define</b> $x/0:=\\delta(x)$. Then $0/0=0$ by linearity.</p>
+      <p><b>(A2)</b> Projections $\\mathrm{Re}(a+b\\kappa)=a$, $\\mathrm{Res}(a+b\\kappa)=b$. Product rule: $\\mathrm{Res}(xy)=\\mathrm{Re}(x)\\mathrm{Res}(y)+\\mathrm{Re}(y)\\mathrm{Res}(x)$.</p>
+      <p><b>(A3)</b> If $\\mathrm{Re}(y)\\neq 0$ then $y^{-1}$ exists and $x/y:=x\\cdot y^{-1}$.</p>
+      <p><b>(A4)</b> Powers: $(a_b)^n=(a^n)_{n a^{n-1}b}$.</p>
+    </section>
+
+    <section class="card grid">
+      <div>
+        <h3>Examples</h3>
+        <pre><code>5_3 * 2      =&gt; 10_6
+5_3 * 0      =&gt; 0_0
+5/0 + 5/0    =&gt; 0_10
+Res(5_3)     =&gt; 3
+(a_b)(c_d)   =&gt; (ac)_(ad+bc)
+</code></pre>
+      </div>
+      <div>
+        <h3>Why this doesn’t explode</h3>
+        <p>Naively requiring $0\\cdot(1/0)=1$ collapses algebra (you can prove $y=1$ for all $y$ via associativity). Here, $x/0:=x\\kappa$ and $0\\cdot x=0$, so ring laws hold and the “remnant” is read by $\\mathrm{Res}$, not by multiplying with 0.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Python code (drop-in)</h2>
+      <p>Save as <code>dbz.py</code>. Import and go.</p>
+      <pre><code>from typing import Iterable, Tuple, List
+
+class DBZ:
+    __slots__ = ("N", "c")
+    def __init__(self, coeffs: Iterable[float], N: int|None=None):
+        coeffs = list(coeffs); N = len(coeffs)-1 if N is None else int(N)
+        self.N = N; c = list(coeffs[:N+1]); c += [0.0]*((N+1)-len(c)); self.c = c
+    @staticmethod
+    def real(a: float, N: int=1): return DBZ([float(a)]+[0.0]*N, N)
+    @staticmethod
+    def tag(b: float, N: int=1):  return DBZ([0.0,float(b)]+[0.0]*(N-1), N)
+    def __repr__(self): return f"{self.c[0]}_{self.c[1]}" if self.N==1 else self.to_string("poly")
+    def to_string(self,style="poly"):
+        terms=[]; 
+        for i,ci in enumerate(self.c):
+            if abs(ci)&lt;1e-15: continue
+            terms.append(f"{ci}" if i==0 else (f"{ci}*k" if i==1 else f"{ci}*k^{i}"))
+        return " + ".join(terms) if terms else "0"
+    def _pair(self,y): 
+        N=max(self.N,y.N); import copy
+        return DBZ(self.c,N), DBZ(y.c,N), N
+    def __add__(self,y): x,y,N=self._pair(y); return DBZ([x.c[i]+y.c[i] for i in range(N+1)],N)
+    def __sub__(self,y): x,y,N=self._pair(y); return DBZ([x.c[i]-y.c[i] for i in range(N+1)],N)
+    def __mul__(self,y):
+        x,y,N=self._pair(y); out=[0.0]*(N+1)
+        for i in range(N+1):
+            xi=x.c[i]; 
+            if abs(xi)&lt;1e-18: continue
+            for j in range(N+1-i): out[i+j]+=xi*y.c[j]
+        return DBZ(out,N)
+    def __rmul__(self,k:float): return DBZ([float(k)*ci for ci in self.c], self.N)
+    def __truediv__(self,y):
+        x,y,N=self._pair(y)
+        if all(abs(ci)&lt;1e-18 for ci in y.c): return x.mul_k()
+        if abs(y.c[0])&gt;1e-18: return x * y.inv()
+        raise ZeroDivisionError("Denominator has zero real part.")
+    def mul_k(self): return DBZ([0.0]+self.c[:-1], self.N)
+    def Re(self): return self.c[0]
+    def Res(self,order:int=1): return self.c[order] if 1&lt;=order&lt;=self.N else 0.0
+    def inv(self):
+        if abs(self.c[0])&lt;1e-18: raise ZeroDivisionError("Inverse needs nonzero real part.")
+        N=self.N; a=self.c; z=[0.0]*(N+1); z[0]=1.0/a[0]
+        for n in range(1,N+1):
+            s=0.0
+            for i in range(1,n+1): s += a[i]*z[n-i]
+            z[n] = -s/a[0]
+        return DBZ(z,N)
+
+def parse_ab(s: str, N: int=1):
+    s=s.strip()
+    if "_" in s:
+        a,b=s.split("_",1); return DBZ([float(a),float(b)],N)
+    return DBZ.real(float(s),N)
+
+def dby0(a: float, N: int=1): return DBZ.tag(a,N)
+</code></pre>
+
+      <h3>Quick demo</h3>
+      <pre><code>from dbz import DBZ, parse_ab, dby0
+
+x = parse_ab("5_3")      # 5 + 3*k
+print(x * DBZ.real(2))   # 10_6
+print(x * DBZ.real(0))   # 0_0
+print(dby0(5) + dby0(5)) # 0_10
+print((x + dby0(2)) / DBZ.real(0))  # (x+0_2)*k  =&gt; 0_5
+</code></pre>
+    </section>
+
+    <section class="card">
+      <h2>FAQ</h2>
+      <p><b>Is $2_0$ the same as $2$?</b> Yes. Coefficients live in $F$, and our operator is linear, so $0/0=0$ here and $2_0=2$.</p>
+      <p><b>Why is $5_3\\cdot 0=0$?</b> We keep $x\\cdot 0=0$ for all $x$ to preserve ring laws. Read the remnant with $\\mathrm{Res}$, not by multiplying by 0.</p>
+      <p><b>Does this “fix” black holes/QM?</b> It doesn’t replace GR/QM, but it’s a clean way to carry finite parts/residues through algebra, which can help in symbolic pipelines and regularization-style computations.</p>
+    </section>
+
+    <section class="card">
+      <h2>License &amp; Cite</h2>
+      <p>MIT License. Cite as “DBZ Algebra (nilpotent totalization of division by zero) — <em>Your Name</em>”.</p>
+    </section>
+  </main>
+
+  <footer>© <span id="yr"></span> Your Name — <a href="#">Back to top</a></footer>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
